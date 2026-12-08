@@ -133,6 +133,15 @@ def _preparar_dbus(env):
     env["DBUS_SESSION_BUS_ADDRESS"] = out.strip().splitlines()[0]
     info("Bus D-Bus de sesión iniciado: " + env["DBUS_SESSION_BUS_ADDRESS"])
     if shutil.which("gnome-keyring-daemon"):
+        # Igual que store/scripts/gnome-keyring: sin un llavero "login" sin contraseña, las pruebas de
+        # store/keychain fallan con "no default keychain collection available".
+        llavero = os.path.expanduser("~/.local/share/keyrings/login.keyring")
+        if not os.path.isfile(llavero):
+            os.makedirs(os.path.dirname(llavero), exist_ok=True)
+            with open(llavero, "w", encoding="utf-8") as f:
+                f.write("[keyring]\ndisplay-name=login\nctime=1750965549\nmtime=0\nlock-on-idle=false\n"
+                        "lock-after=false\n")
+            info("Llavero de prueba creado: " + llavero)
         code, out, _ = comun.ejecutar(["gnome-keyring-daemon", "--start", "--components=secrets"], env=env)
         for l in out.splitlines():
             if "=" in l:

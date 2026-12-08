@@ -29,6 +29,7 @@ metricas doctor
 | `metricas todo` | Las 9 + resumen, tablero y esquemas | — |
 | `metricas resumen` | Solo la tabla resumen (usa lo ya calculado) | — |
 | `metricas lint` | golangci-lint por módulo (complementario) | — |
+| `metricas diagramas` | Figuras 2 y 3 del reporte (flujo de cálculo y componentes) | — |
 | `metricas doctor` | Verifica herramientas instaladas | — |
 
 Opciones útiles: `--reusar` (cobertura sin volver a correr `go test`), `--rapido`
@@ -39,7 +40,7 @@ Opciones útiles: `--reusar` (cobertura sin volver a correr `go test`), `--rapid
 
 - **Complejidad**: `gocyclo -avg -ignore 'vendor|go-keychain' .`; separa las funciones de `_test.go`.
 - **Cobertura**: `go test -coverprofile` en cada módulo de `go.work` (con `GOWORK` y
-  `GOFLAGS=-mod=vendor`); arranca D-Bus y gnome-keyring si no existen, como el script de CI
+  `GOFLAGS=-mod=vendor`); arranca D-Bus y gnome-keyring (y crea el llavero de prueba `login`) si no existen, como el script de CI
   `store/scripts/gnome-keyring`; genera también el HTML verde/rojo de `go tool cover`.
 - **Defectos (base de densidad, MTTD, MTTR, pruebas, revisión)**: minería tipo SZZ de los
   commits `fix:` con `git diff -U0` + `git blame`, y fusión del PR con `git log --merges`.
@@ -57,4 +58,5 @@ metricas_resultados/
   densidad/ mttd/ mttr/ pruebas/ revision/ esfuerzo/ arquitectura/
   defectos/     defectos.json   (minería SZZ)
   resumen/      resumen.{json,md}  tablero.png  arquitectura_metricas.png  ciclo_vida_metricas.png
+  reporte/      flujo_calculo_ia.png  componentes.png   (metricas diagramas)
 ```

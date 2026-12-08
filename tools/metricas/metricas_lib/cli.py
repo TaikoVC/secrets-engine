@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import sys
 
-from . import comun, producto, proceso, proyecto, resumen
+from . import comun, diagramas, producto, proceso, proyecto, resumen
 
 AYUDA = """\
 Calcula las métricas de producto, proceso y proyecto de docker/secrets-engine.
@@ -24,6 +24,7 @@ Comandos (uno por métrica):
   metricas todo          (all)   Las 9 métricas + resumen, tablero y esquemas
   metricas resumen               Solo la tabla resumen con los últimos resultados guardados
   metricas lint                  golangci-lint por módulo (complementario)
+  metricas diagramas             Figuras 2 y 3 del reporte (flujo de cálculo y componentes)
   metricas doctor                Verifica que estén instaladas las herramientas
 
 Ejemplos:
@@ -126,7 +127,7 @@ def main(argv=None):
         "mttd": proceso.mttd, "mttr": proceso.mttr, "pruebas": proceso.pruebas,
         "revision": proyecto.revision, "esfuerzo": proyecto.esfuerzo, "arquitectura": proyecto.arquitectura,
         "todo": resumen.resumen, "resumen": lambda x: resumen.resumen(x, ejecutar=False),
-        "doctor": doctor, "lint": lint,
+        "doctor": doctor, "lint": lint, "diagramas": diagramas.diagramas,
     }
     if cmd not in comandos:
         comun.error(f"Comando desconocido: {a.comando}")
